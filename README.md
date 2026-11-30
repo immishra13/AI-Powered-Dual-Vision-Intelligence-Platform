@@ -115,3 +115,25 @@ API integration for third-party platforms
 Ankur Kumar Mishra
 AI & ML Engineering Student
 Mumbai, India
+
+## What's in this repo
+
+| File | What it is |
+| --- | --- |
+| `scripts/best.pt` (~5.5 MB) | Trained YOLO model weights (Ultralytics format) |
+| `scripts/best.onnx` (~11 MB) | The same trained model exported to ONNX for in-browser inference (onnxruntime-web is a listed frontend dependency) |
+| `package.json` | Frontend manifest: React 18.2 with react-scripts 5.0.1; MediaPipe hand tracking, TensorFlow.js, onnxruntime-web, Firebase, react-webcam, Chart.js. Scripts: `start`, `build`, `test`, `eject` |
+| `requirements.txt` | Python manifest: Flask 3.0.3, OpenCV, Ultralytics 8.2.81 (YOLO), Torch, NumPy |
+| `firebase.json` | Firebase Hosting config: serves the `build/` folder with a single-page-app rewrite to `/index.html` |
+| `storage.rules` | Firebase Storage rules: public read, no public write |
+
+## Getting started
+
+Install the dependencies:
+
+```bash
+npm install
+pip install -r requirements.txt
+```
+
+Note: the app source code (the React frontend `src/` and the Python API) is not committed in this repo yet, so `npm start` cannot run from this checkout until that code is added. What is here today is the trained model, the dependency manifests, and the Firebase hosting config.
